@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Infographic</title>
+  <link rel="stylesheet" href="Design.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="fade">
+      <h1 class="title">PERFORMANCE OF TOP<span>GLOBAL STOCK MARKET</span>(2020-2024)</h1>
+      <p class="lead">Interactive Infographic . Compare Markets . View Worst and Best Years</p>
+    </header>
+
+    <section class="controls fade-delayed">
+      <div class="select-row">
+        <div class="select-group">
+          <label for="marketA">First Market</label>
+          <select id="marketA">
+            <option value="nasdaq">NASDAQ</option>
+            <option value="nifty">NIFTY 50</option>
+            <option value="nikkei">NIKKEI 225</option>
+            <option value="ftse">FTSE 100</option>
+            <option value="sse">SSE Composite</option>
+          </select>
+        </div>
+
+        <div class="select-group">
+          <label for="marketA">Second Market</label>
+          <select id="marketB">
+            <option value="nasdaq">NASDAQ</option>
+            <option value="nifty">NIFTY 50</option>
+            <option value="nikkei">NIKKEI 225</option>
+            <option value="ftse">FTSE 100</option>
+            <option value="sse">SSE Composite</option>
+          </select>
+        </div>
+
+        <button id="avgBtn">Show Average Growth</button>
+      </div>
+    </section>
+
+    <!-- Main Comparison chart -->
+     <section class="main-chart fade-delayed zoom">
+      <canvas id="mainChart"></canvas>
+        <div id="tooltip" class="tooltip"></div>
+        <div id="avgText" class="avg-text"></div>
+     </section>
+
+     <!-- Mini Charts -->
+      <section class="mini-chart fade-delayed">
+        <div class="mini-card">
+          <h3>Best Year Performance</h3>
+          <canvas id="bestChart"></canvas>
+        </div>
+        <div class="mini-card">
+          <h3>Worst Year Performance</h3>
+          <canvas id="worstChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Option A tables -->
+       <section class="tables fade-delayed" id="tablesContainer">
+        <!-- Tables inserted by script -->
+       </section>
+
+       <footer class="fade-delayed">
+        <p>Data: year-over-year % change (cleaned). Visualization by you.</p>
+       </footer>
+
+       <script src="Java.js"></script>
+       <script>
+        window.addEventListener('load', () => {
+          document.querySelectorAll('fade, .fade-delayed, .zoom').forEach(el => el.classList.add('visible'));
+        });
+       </script>
+</body>
+</html>
